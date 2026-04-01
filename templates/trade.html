@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}{{ trade.tradingsymbol }} — Trade #{{ trade.id }}{% endblock %}
+
+{% block content %}
+<div class="space-y-6 max-w-4xl">
+
+  <a href="/trades" class="text-[11px] font-semibold text-accent hover:underline uppercase tracking-wide">← All Trades</a>
+
+  <!-- Header card -->
+  <div class="card p-8">
+    <div class="flex items-start justify-between">
+      <div>
+        <h1 class="text-2xl font-bold text-[#dfdfdf] tracking-tight">{{ trade.tradingsymbol }}</h1>
+        <p class="text-xs text-[#777] mt-1 tracking-widest uppercase">
+          {{ trade.exchange }} · {{ trade.product or 'MIS' }} · ID #{{ trade.id }}
+        </p>
+      </div>
+      <div class="text-right">
+        <p class="text-3xl font-bold tracking-tight {% if trade.pnl >= 0 %}pnl-pos{% else %}pnl-neg{% endif %}">
+          {% if trade.pnl >= 0 %}+{% endif %}₹{{ trade.pnl | round(2) }}
+        </p>
+        <p class="text-xs text-[#9b9b9b] mt-1 font-medium">
+          {{ ((trade.pnl / (trade.buy_price * trade.quantity)) * 100) | round(2) }}% return
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-8 pt-6 border-t border-[#333]">
+      {% macro info(label, value) %}
+      <div>
+        <p class="text-[10px] text-[#777] uppercase tracking-widest mb-1">{{ label }}</p>
+        <p class="text-sm font-medium text-[#dfdfdf]">{{ value }}</p>
+      </div>
+      {% endmacro %}
+      {{ info('Quantity', trade.quantity) }}
+      {{ info('Buy Price', '₹' ~ (trade.buy_price | round(2))) }}
+      {{ info('Sell Price', '₹' ~ (trade.sell_price | round(2))) }}
+      {{ info('Net Move', '₹' ~ ((trade.sell_price - trade.buy_price) | round(2))) }}
+      {{ info('Entry Time', trade.buy_date) }}
+      {{ info('Exit Time', trade.sell_date) }}
+      {% set hold_days = ((trade.sell_date | string) > (trade.buy_date | string)) | int %}
+      {{ info('Holding', trade.sell_date ~ ' → ' ~ trade.buy_date) }}
+      {{ info('Rating', ('✦ ' * trade.rating) if trade.rating else '—') }}
+    </div>
+  </div>
+
+  <!-- Edit form -->
+  <div class="card p-8">
+    <h2 class="text-sm font-semibold text-[#dfdfdf] mb-6 uppercase tracking-wide">Execution Journal</h2>
+    <form method="post" action="/trades/{{ trade.id }}/update" class="space-y-6">
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Setup type -->
+        <div>
+          <label class="block text-[11px] text-[#9b9b9b] uppercase tracking-wider mb-2 font-medium">Setup Categorization</label>
+          <select name="setup" class="w-full text-sm py-2 px-3 focus:border-accent">
+            <option value="">— Select Setup —</option>
+            {% for s in ['Breakout', 'Breakdown', 'Pullback', 'Reversal', 'Momentum', 'Gap Fill',
+                         'Support Bounce', 'Resistance Fade', 'Trend Follow', 'News Play', 'Other'] %}
+            <option value="{{ s }}" {% if trade.setup == s %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- Rating -->
+        <div>
+          <label class="block text-[11px] text-[#9b9b9b] uppercase tracking-wider mb-2 font-medium">Trade Quality</label>
+          <div class="flex gap-4 pt-1">
+            {% for i in range(1, 6) %}
+            <label class="flex items-center gap-1.5 cursor-pointer text-[#dfdfdf] text-sm hover:text-accent transition-colors">
+              <input type="radio" name="rating" value="{{ i }}"
+                     {% if trade.rating == i %}checked{% endif %} class="accent-[#387ed1]" />
+              {{ i }} ✦
+            </label>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <!-- Tags -->
+      <div>
+        <label class="block text-[11px] text-[#9b9b9b] uppercase tracking-wider mb-2 font-medium">Tags (comma-separated)</label>
+        <input type="text" name="tags" value="{{ trade.tags or '' }}"
+               placeholder="e.g. disciplined, early-exit, fomo"
+               class="w-full text-sm py-2 px-3 focus:border-accent" />
+      </div>
+
+      <!-- Notes -->
+      <div>
+        <label class="block text-[11px] text-[#9b9b9b] uppercase tracking-wider mb-2 font-medium">Post-Mortem Notes</label>
+        <textarea name="notes" rows="5"
+                  placeholder="Analyze execution. What went right? What could be improved?"
+                  class="w-full text-sm py-2 px-3 resize-none focus:border-accent">{{ trade.notes or '' }}</textarea>
+      </div>
+
+      <button type="submit" class="btn-primary w-full md:w-auto mt-2">
+        Save Execution Journal
+      </button>
+    </form>
+  </div>
+
+  <!-- Tags display -->
+  {% if trade.tags %}
+  <div class="flex flex-wrap gap-2 pt-2">
+    {% for tag in trade.tags.split(',') %}
+    <span class="px-3 py-1 rounded-sm text-[10px] bg-[#2a2a2a] text-[#dfdfdf] uppercase tracking-widest border border-[#333]">
+      {{ tag.strip() }}
+    </span>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

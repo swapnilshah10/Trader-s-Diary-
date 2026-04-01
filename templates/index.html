@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Trader Diary{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+  <!-- Header -->
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-2xl font-bold text-[#dfdfdf]">Dashboard</h1>
+      <p class="text-xs text-[#9b9b9b] mt-1">{{ today }}</p>
+    </div>
+    <a href="/journal/{{ today }}" class="btn-primary text-sm group">
+      <span class="mr-1 group-hover:text-white">+</span> Today's Journal
+    </a>
+  </div>
+
+  <!-- Stats row -->
+  {% set win_rate = ((stats.wins or 0) / (stats.total_trades or 1) * 100) | round(1) %}
+  {% set rr = ((stats.avg_win or 0) / ((stats.avg_loss or -1) * -1)) | round(2) if stats.avg_loss else '—' %}
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+
+    {% set stat_cards = [
+      ('Total P&L', '₹' ~ ((stats.total_pnl or 0) | round(2)), (stats.total_pnl or 0) >= 0),
+      ('Total Trades', stats.total_trades or 0, None),
+      ('Win Rate', win_rate ~ '%', win_rate >= 50),
+      ('Average P&L', '₹' ~ ((stats.avg_pnl or 0) | round(2)), (stats.avg_pnl or 0) >= 0),
+    ] %}
+    {% for label, value, positive in stat_cards %}
+    <div class="card p-5">
+      <p class="text-[11px] text-[#9b9b9b] uppercase tracking-wider mb-2 font-medium">{{ label }}</p>
+      <p class="text-2xl font-semibold tracking-tight
+        {% if positive is none %}text-[#dfdfdf]
+        {% elif positive %}pnl-pos
+        {% else %}pnl-neg{% endif %}">
+        {{ value }}
+      </p>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Secondary stats -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="card p-4">
+      <p class="text-[11px] text-[#9b9b9b] uppercase tracking-wider mb-2 font-medium">Best Trade</p>
+      <p class="text-lg font-medium pnl-pos">₹{{ (stats.best_trade or 0) | round(2) }}</p>
+    </div>
+    <div class="card p-4">
+      <p class="text-[11px] text-[#9b9b9b] uppercase tracking-wider mb-2 font-medium">Worst Trade</p>
+      <p class="text-lg font-medium pnl-neg">₹{{ (stats.worst_trade or 0) | round(2) }}</p>
+    </div>
+    <div class="card p-4">
+      <p class="text-[11px] text-[#9b9b9b] uppercase tracking-wider mb-2 font-medium">Wins / Losses</p>
+      <p class="text-lg font-medium tracking-wide">
+        <span class="pnl-pos">{{ stats.wins or 0 }}</span>
+        <span class="text-[#555]"> / </span>
+        <span class="pnl-neg">{{ stats.losses or 0 }}</span>
+      </p>
+    </div>
+    <div class="card p-4">
+      <p class="text-[11px] text-[#9b9b9b] uppercase tracking-wider mb-2 font-medium">Reward vs Risk</p>
+      <p class="text-lg font-medium text-[#dfdfdf]">{{ rr }}</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+    <!-- Open Positions -->
+    <div class="lg:col-span-2 card p-6">
+      <h2 class="text-sm font-semibold text-[#dfdfdf] mb-5 uppercase tracking-wide">Open Positions</h2>
+      {% if open_positions %}
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm font-medium">
+          <thead>
+            <tr class="border-b border-[#333]">
+              <th class="text-left font-normal text-[#9b9b9b]">Symbol</th>
+              <th class="text-right font-normal text-[#9b9b9b]">Qty</th>
+              <th class="text-right font-normal text-[#9b9b9b]">Avg</th>
+              <th class="text-right font-normal text-[#9b9b9b]">LTP</th>
+              <th class="text-right font-normal text-[#9b9b9b]">P&L</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in open_positions %}
+            <tr class="hover:bg-[#252525] transition-colors">
+              <td class="pr-2">
+                <span class="text-[#dfdfdf]">{{ p.tradingsymbol }}</span>
+                <span class="text-[10px] text-[#777] ml-2">{{ p.exchange }}</span>
+              </td>
+              <td class="text-right text-[#dfdfdf]">{{ p.quantity }}</td>
+              <td class="text-right text-[#9b9b9b] font-normal">{{ p.average_price | round(2) }}</td>
+              <td class="text-right text-[#9b9b9b] font-normal">{{ (p.last_price or 0) | round(2) }}</td>
+              <td class="text-right
+                {% if (p.pnl or 0) >= 0 %}pnl-pos{% else %}pnl-neg{% endif %}">
+                ₹{{ (p.pnl or 0) | round(2) }}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="py-10 text-center">
+        <p class="text-[#777] text-sm">No open positions.</p>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Today's Journal + Recent -->
+    <div class="space-y-4">
+      <div class="card p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-sm font-semibold text-[#dfdfdf] uppercase tracking-wide">Today's View</h2>
+          <a href="/journal/{{ today }}" class="text-xs text-accent hover:underline">Edit</a>
+        </div>
+        {% if today_journal %}
+          {% set bias_colors = {'bullish': 'text-[#4caf50]', 'bearish': 'text-[#eb5350]', 'neutral': 'text-yellow-500', 'sideways': 'text-accent'} %}
+          <p class="text-xs font-semibold {{ bias_colors.get(today_journal.nifty_bias, 'text-[#9b9b9b]') }} mb-2 uppercase tracking-wide">
+            {{ today_journal.nifty_bias or 'No context' }}
+          </p>
+          <p class="text-[13px] text-[#b3b3b3] leading-relaxed line-clamp-4">{{ today_journal.market_view or '—' }}</p>
+        {% else %}
+          <p class="text-[#777] text-sm mb-3">No entry logged today.</p>
+          <a href="/journal/{{ today }}" class="text-xs text-accent font-medium hover:underline">Write Entry</a>
+        {% endif %}
+      </div>
+
+      <div class="card p-6">
+        <h2 class="text-sm font-semibold text-[#dfdfdf] mb-4 uppercase tracking-wide">Past Journals</h2>
+        <div class="space-y-3">
+          {% for e in recent_journal %}
+          {% if e.entry_date != today %}
+          <a href="/journal/{{ e.entry_date }}" class="block group">
+            <div class="flex items-center gap-3">
+              <span class="text-[11px] font-medium text-[#9b9b9b]">{{ e.entry_date }}</span>
+              <span class="text-[13px] text-[#cfcfcf] group-hover:text-accent truncate">{{ e.market_view[:40] if e.market_view else '—' }}</span>
+            </div>
+          </a>
+          {% endif %}
+          {% endfor %}
+          {% if not recent_journal %}
+          <p class="text-[#777] text-sm">No past references.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Trades -->
+  <div class="card p-6">
+    <div class="flex items-center justify-between mb-5">
+      <h2 class="text-sm font-semibold text-[#dfdfdf] uppercase tracking-wide">Trade History</h2>
+      <a href="/trades" class="text-xs text-accent hover:underline">View All</a>
+    </div>
+    {% if recent_trades %}
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm font-medium">
+        <thead>
+          <tr class="border-b border-[#333]">
+            <th class="text-left font-normal text-[#9b9b9b] pb-3">Symbol</th>
+            <th class="text-right font-normal text-[#9b9b9b] pb-3">Buy</th>
+            <th class="text-right font-normal text-[#9b9b9b] pb-3">Sell</th>
+            <th class="text-right font-normal text-[#9b9b9b] pb-3">Date</th>
+            <th class="text-right font-normal text-[#9b9b9b] pb-3">P&L</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in recent_trades %}
+          <tr class="hover:bg-[#252525] transition-colors cursor-pointer"
+              onclick="window.location='/trades/{{ t.id }}'">
+            <td class="pr-2 py-3 text-[#dfdfdf]">{{ t.tradingsymbol }}</td>
+            <td class="text-right text-[#9b9b9b] font-normal py-3">{{ t.buy_price | round(2) }}</td>
+            <td class="text-right text-[#9b9b9b] font-normal py-3">{{ t.sell_price | round(2) }}</td>
+            <td class="text-right text-[#777] text-[11px] font-normal py-3">{{ t.sell_date }}</td>
+            <td class="text-right py-3
+              {% if t.pnl >= 0 %}pnl-pos{% else %}pnl-neg{% endif %}">
+              ₹{{ t.pnl | round(2) }}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="py-10 text-center">
+      <p class="text-[#777] text-sm">No historical trades found.</p>
+    </div>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

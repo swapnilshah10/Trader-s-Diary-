@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+{% block title %}Underlyings — Trader Diary{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+  <div>
+    <h1 class="text-2xl font-bold text-[#dfdfdf] tracking-tight">Underlyings</h1>
+    <p class="text-[12px] text-[#9b9b9b] uppercase tracking-wider mt-1">Historically robust assets vs noise</p>
+  </div>
+
+  {% if not stats %}
+  <div class="card p-16 text-center border-dashed border-[#333] bg-transparent">
+    <p class="text-[#777] text-[13px] tracking-wide font-medium uppercase">No data gathered for analysis yet.</p>
+  </div>
+  {% else %}
+
+  <!-- Summary cards -->
+  <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+    {% for s in stats %}
+    {% set verdict = 'edge' if s.win_rate >= 55 and s.total_pnl > 0
+                     else 'caution' if s.win_rate >= 45 or s.total_pnl > 0
+                     else 'avoid' %}
+    {% set verdict_styles = {
+      'edge':    ('border-t-[#4caf50]',  'bg-[rgba(76,175,80,0.05)]',  'text-[#4caf50]',  'EDGE FOUND'),
+      'caution': ('border-t-[#d4a017]', 'bg-[rgba(212,160,23,0.05)]', 'text-[#d4a017]', 'INCONCLUSIVE'),
+      'avoid':   ('border-t-[#eb5350]',  'bg-[rgba(235,83,80,0.05)]',  'text-[#eb5350]',  'NEGATIVE EDGE'),
+    } %}
+    {% set vs = verdict_styles[verdict] %}
+
+    <div class="card p-6 border-t-[3px] {{ vs[0] }} shadow-lg">
+      <!-- Header -->
+      <div class="flex items-start justify-between mb-5">
+        <div>
+          <p class="text-[15px] font-bold tracking-tight text-[#dfdfdf]">{{ s.underlying }}</p>
+          <p class="text-[10px] uppercase font-bold text-[#777] tracking-widest mt-1">{{ s.trade_count }} EXECUTIONS</p>
+        </div>
+        <div class="text-right">
+          <p class="text-xl font-bold tracking-tight {% if s.total_pnl >= 0 %}pnl-pos{% else %}pnl-neg{% endif %}">
+            {% if s.total_pnl >= 0 %}+{% endif %}₹{{ s.total_pnl }}
+          </p>
+          <span class="text-[9px] px-1.5 py-0.5 border {{ vs[0] }} {{ vs[2] }} font-bold tracking-widest mt-1 inline-block uppercase rounded-sm">
+            {{ vs[3] }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Stats grid -->
+      <div class="grid grid-cols-3 gap-4 text-center mt-6 pt-4 border-t border-[#333]">
+        <div>
+          <p class="text-[10px] text-[#777] font-bold uppercase tracking-widest mb-1.5">Win Rate</p>
+          <p class="text-[14px] font-mono font-bold
+            {% if s.win_rate >= 55 %}text-[#4caf50]
+            {% elif s.win_rate >= 45 %}text-[#d4a017]
+            {% else %}text-[#eb5350]{% endif %}">
+            {{ s.win_rate }}%
+          </p>
+        </div>
+        <div>
+          <p class="text-[10px] text-[#777] font-bold uppercase tracking-widest mb-1.5">Median P&L</p>
+          <p class="text-[14px] font-mono font-bold {% if s.avg_pnl >= 0 %}pnl-pos{% else %}pnl-neg{% endif %}">
+            ₹{{ s.avg_pnl }}
+          </p>
+        </div>
+        <div>
+          <p class="text-[10px] text-[#777] font-bold uppercase tracking-widest mb-1.5">W / L</p>
+          <p class="text-[13px] font-mono font-bold">
+            <span class="pnl-pos">{{ s.wins }}</span>
+            <span class="text-[#555] mx-1">/</span>
+            <span class="pnl-neg">{{ s.losses }}</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Win/loss bar -->
+      {% if s.trade_count > 0 %}
+      <div class="flex h-1 mt-6 mb-4 bg-[#252525]">
+        {% set win_pct  = (s.wins      / s.trade_count * 100) | round | int %}
+        {% set loss_pct = (s.losses    / s.trade_count * 100) | round | int %}
+        {% set be_pct   = (s.breakeven / s.trade_count * 100) | round | int %}
+        {% if win_pct  %}<div class="bg-[#4caf50]"  style="width:{{ win_pct }}%"></div>{% endif %}
+        {% if be_pct   %}<div class="bg-[#777]"   style="width:{{ be_pct }}%"></div>{% endif %}
+        {% if loss_pct %}<div class="bg-[#eb5350]"    style="width:{{ loss_pct }}%"></div>{% endif %}
+      </div>
+      {% endif %}
+
+      <!-- Sparkline -->
+      {% if s.daily_pnl | length > 1 %}
+      <canvas id="spark_{{ loop.index }}" height="40" class="mb-4 mt-2"></canvas>
+      {% endif %}
+
+      <!-- Best / Worst -->
+      <div class="grid grid-cols-2 gap-4 text-[12px] mt-4 pt-4 border-t border-[#333]">
+        <div class="bg-[#1a1a1a] p-3 border border-[#2a2a2a] rounded">
+          <p class="text-[10px] uppercase font-bold text-[#777] mb-1">Max Profit</p>
+          <p class="text-[#dfdfdf] font-medium truncate mb-1" title="{{ s.best_symbol }}">
+            {{ s.best_symbol | truncate(16, True, '…') }}
+          </p>
+          <p class="font-mono font-bold pnl-pos">+₹{{ s.best_pnl }}</p>
+        </div>
+        <div class="bg-[#1a1a1a] p-3 border border-[#2a2a2a] rounded">
+          <p class="text-[10px] uppercase font-bold text-[#777] mb-1">Max Drawdown</p>
+          <p class="text-[#dfdfdf] font-medium truncate mb-1" title="{{ s.worst_symbol }}">
+            {{ s.worst_symbol | truncate(16, True, '…') }}
+          </p>
+          <p class="font-mono font-bold pnl-neg">₹{{ s.worst_pnl }}</p>
+        </div>
+      </div>
+
+      <!-- Recent trades -->
+      {% if s.recent_trades %}
+      <div class="mt-4 pt-4 border-t border-[#333]">
+        <p class="text-[10px] text-[#777] uppercase tracking-widest font-bold mb-3">Last 5 Closed Scripts</p>
+        <div class="space-y-1">
+          {% for t in s.recent_trades %}
+          <a href="/trades/{{ t.id }}"
+             class="flex justify-between items-center text-[11px] hover:bg-[#252525] px-2 py-1.5 transition-colors border-b border-[#2a2a2a] last:border-0">
+            <span class="text-[#9b9b9b] font-mono truncate max-w-[150px]" title="{{ t.tradingsymbol }}">
+              {{ t.tradingsymbol | truncate(22, True, '…') }}
+            </span>
+            <span class="{% if t.pnl >= 0 %}pnl-pos{% else %}pnl-neg{% endif %} font-bold font-mono tracking-tight shrink-0">
+              {% if t.pnl >= 0 %}+{% endif %}₹{{ t.pnl | round(0) | int }}
+            </span>
+          </a>
+          {% endfor %}
+        </div>
+        <a href="/trades?symbol={{ s.underlying }}"
+           class="block text-center text-[10px] uppercase font-bold text-accent hover:underline tracking-widest mt-4">
+          View Execution Logs →
+        </a>
+      </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Comparison table -->
+  <div class="card p-0 overflow-hidden mt-8 border border-[#333]">
+    <div class="p-5 border-b border-[#333] bg-[#1a1a1a]">
+      <h2 class="text-sm font-bold text-[#dfdfdf] uppercase tracking-wider">Asset Matrix Comparison</h2>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-[13px]">
+        <thead>
+          <tr class="bg-[#202020] border-b border-[#333]">
+            <th class="py-3 px-6 text-left">Underlying</th>
+            <th class="py-3 px-6 text-right">Executions</th>
+            <th class="py-3 px-6 text-right">Win Ratio</th>
+            <th class="py-3 px-6 text-right">Net Yield</th>
+            <th class="py-3 px-6 text-right">Mean Expectancy</th>
+            <th class="py-3 px-6 text-right text-[#4caf50]">Max Win</th>
+            <th class="py-3 px-6 text-right text-[#eb5350]">Max Loss</th>
+            <th class="py-3 px-6 text-center">Inference</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in stats %}
+          {% set verdict = 'edge' if s.win_rate >= 55 and s.total_pnl > 0
+                           else 'caution' if s.win_rate >= 45 or s.total_pnl > 0
+                           else 'avoid' %}
+          {% set badge = {
+            'edge':    ('border-[#4caf50] text-[#4caf50] bg-[rgba(76,175,80,0.05)]',  'BULLISH EDGE'),
+            'caution': ('border-[#d4a017] text-[#d4a017] bg-[rgba(212,160,23,0.05)]','NEUTRAL EXPERIMENT'),
+            'avoid':   ('border-[#eb5350] text-[#eb5350] bg-[rgba(235,83,80,0.05)]',  'NEGATIVE EDGE'),
+          } %}
+          <tr class="hover:bg-[#252525] border-b border-[#2a2a2a] last:border-0 transition-colors">
+            <td class="py-3 px-6 font-bold text-[#dfdfdf]">{{ s.underlying }}</td>
+            <td class="py-3 px-6 text-right text-[#9b9b9b] font-mono">{{ s.trade_count }}</td>
+            <td class="py-3 px-6 text-right font-mono font-bold
+              {% if s.win_rate >= 55 %}pnl-pos{% elif s.win_rate >= 45 %}text-[#d4a017]{% else %}pnl-neg{% endif %}">
+              {{ s.win_rate }}%
+            </td>
+            <td class="py-3 px-6 text-right font-mono font-bold tracking-tight
+              {% if s.total_pnl >= 0 %}pnl-pos{% else %}pnl-neg{% endif %}">
+              {% if s.total_pnl >= 0 %}+{% endif %}₹{{ s.total_pnl }}
+            </td>
+            <td class="py-3 px-6 text-right font-mono font-bold tracking-tight {% if s.avg_pnl >= 0 %}pnl-pos{% else %}pnl-neg{% endif %}">
+              ₹{{ s.avg_pnl }}
+            </td>
+            <td class="py-3 px-6 text-right pnl-pos font-mono tracking-tight">+₹{{ s.best_pnl }}</td>
+            <td class="py-3 px-6 text-right pnl-neg font-mono tracking-tight">₹{{ s.worst_pnl }}</td>
+            <td class="py-3 px-6 text-center">
+              <span class="px-2 py-0.5 border rounded-sm text-[10px] font-bold tracking-widest uppercase {{ badge[verdict][0] }}">
+                {{ badge[verdict][1] }}
+              </span>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const allStats = {{ stats | tojson }};
+allStats.forEach((s, i) => {
+  const el = document.getElementById(`spark_${i + 1}`);
+  if (!el || !s.daily_pnl.length) return;
+
+  let cum = 0;
+  const labels = s.daily_pnl.map(d => d.date);
+  const values = s.daily_pnl.map(d => { cum += d.pnl; return +cum.toFixed(2); });
+  const positive = values[values.length - 1] >= 0;
+
+  new Chart(el, {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [{
+        data: values,
+        borderColor: positive ? '#4caf50' : '#eb5350',
+        fill: false,
+        tension: 0.1,
+        pointRadius: 0,
+        borderWidth: 2,
+        stepped: false
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false }, tooltip: { enabled: false } },
+      scales: {
+        x: { display: false },
+        y: { display: false }
+      },
+      animation: false,
+      layout: { padding: 0 }
+    }
+  });
+});
+</script>
+{% endblock %}

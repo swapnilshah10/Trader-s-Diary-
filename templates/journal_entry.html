@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Journal {{ entry_date }} — Trader Diary{% endblock %}
+
+{% block content %}
+<div class="space-y-6 max-w-3xl">
+
+  <a href="/journal" class="text-[11px] font-semibold text-accent hover:underline uppercase tracking-wide">← Journal Archive</a>
+
+  <div class="card p-8">
+    <h1 class="text-xl font-bold text-[#dfdfdf] mb-8 tracking-tight border-b border-[#333] pb-4">
+      Logistics · <span class="text-[#9b9b9b] font-normal">{{ entry_date }}</span>
+    </h1>
+
+    <form method="post" class="space-y-8">
+
+      <!-- Nifty Bias -->
+      <div>
+        <label class="block text-[11px] text-[#9b9b9b] uppercase tracking-wider mb-3 font-medium">Index Bias</label>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
+          {% for bias, label, color in [
+            ('bullish',  'Bullish',  'border-[#4caf50] text-[#4caf50] bg-[rgba(76,175,80,0.05)]'),
+            ('bearish',  'Bearish',  'border-[#eb5350] text-[#eb5350] bg-[rgba(235,83,80,0.05)]'),
+            ('neutral',  'Neutral',  'border-yellow-500 text-yellow-500 bg-[rgba(234,179,8,0.05)]'),
+            ('sideways', 'Sideways', 'border-[#387ed1] text-[#387ed1] bg-[rgba(56,126,209,0.05)]'),
+          ] %}
+          <label class="cursor-pointer">
+            <input type="radio" name="nifty_bias" value="{{ bias }}"
+                   {% if entry.get('nifty_bias') == bias %}checked{% endif %}
+                   class="sr-only peer" />
+            <div class="card px-4 py-3 text-center transition-all font-medium text-[#777]
+                        peer-checked:border peer-checked:{{ color }}">
+              {{ label }}
+            </div>
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Market View -->
+      <div>
+        <label class="block text-[11px] text-[#9b9b9b] uppercase tracking-wider mb-2 font-medium">Pre-Market Thesis</label>
+        <textarea name="market_view" rows="6" class="w-full text-sm py-3 px-4 resize-none"
+                  placeholder="Analyze catalysts, technical structures, or macro overlaps here…">{{ entry.get('market_view', '') }}</textarea>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Key Levels -->
+        <div>
+          <label class="block text-[11px] text-[#9b9b9b] uppercase tracking-wider mb-2 font-medium">Critical Levels</label>
+          <input type="text" name="key_levels" value="{{ entry.get('key_levels', '') }}"
+                 class="w-full text-sm py-2.5 px-3"
+                 placeholder="e.g. INF 22000S, BNF 47000R" />
+        </div>
+
+        <!-- Watchlist -->
+        <div>
+          <label class="block text-[11px] text-[#9b9b9b] uppercase tracking-wider mb-2 font-medium">Active Watchlist</label>
+          <input type="text" name="watchlist" value="{{ entry.get('watchlist', '') }}"
+                 class="w-full text-sm py-2.5 px-3"
+                 placeholder="e.g. RELIANCE, TCS" />
+        </div>
+      </div>
+
+      <!-- Outcome -->
+      <div>
+        <label class="block text-[11px] text-[#9b9b9b] uppercase tracking-wider mb-2 font-medium">
+          Outcome / Reflection <span class="text-[#555] normal-case ml-2">(Post-market update)</span>
+        </label>
+        <textarea name="outcome" rows="3" class="w-full text-sm py-3 px-4 resize-none"
+                  placeholder="Did price respect the levels? Thesis check?">{{ entry.get('outcome', '') }}</textarea>
+      </div>
+
+      <!-- Mood -->
+      <div>
+        <label class="block text-[11px] text-[#9b9b9b] uppercase tracking-wider mb-2 font-medium">Trader Edge / Status</label>
+        <select name="mood" class="w-full lg:w-1/3 text-sm py-2.5 px-3">
+          <option value="">— Uncategorized —</option>
+          {% for m in ['confident', 'neutral', 'anxious', 'greedy', 'fearful'] %}
+          <option value="{{ m }}" {% if entry.get('mood') == m %}selected{% endif %}>
+            {{ m | upper }}
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="flex gap-4 pt-4 border-t border-[#333]">
+        <button type="submit" class="btn-primary">Commit Entry</button>
+        <a href="/journal" class="btn-secondary">Discard Changes</a>
+      </div>
+    </form>
+  </div>
+
+</div>
+{% endblock %}

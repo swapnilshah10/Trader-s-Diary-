@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+{% block title %}Analytics — Trader Diary{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+  <h1 class="text-2xl font-bold text-[#dfdfdf] tracking-tight mb-2">Analytics</h1>
+
+  <!-- Top stats -->
+  {% set win_rate = ((stats.wins or 0) / (stats.total_trades or 1) * 100) | round(1) %}
+  {% set rr = ((stats.avg_win or 0) / ((stats.avg_loss or -1) * -1)) | round(2) if stats.avg_loss else 0 %}
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    {% for label, value, color in [
+      ('Total Executions', stats.total_trades or 0, 'text-[#dfdfdf]'),
+      ('Net P&L', '₹' ~ ((stats.total_pnl or 0) | round(2)), 'pnl-pos' if (stats.total_pnl or 0) >= 0 else 'pnl-neg'),
+      ('Win Probability', win_rate ~ '%', 'text-[#4caf50]' if win_rate >= 50 else 'text-[#eb5350]'),
+      ('Risk/Reward Ratio', rr, 'text-[#4caf50]' if rr >= 1 else 'text-[#eb5350]'),
+    ] %}
+    <div class="card p-6 border-transparent bg-[#1e1e1e]">
+      <p class="text-[11px] text-[#777] uppercase tracking-widest mb-2 font-bold">{{ label }}</p>
+      <p class="text-2xl font-bold tracking-tight {{ color }}">{{ value }}</p>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+    <!-- P&L Over Time -->
+    <div class="card p-8">
+      <h2 class="text-sm font-bold text-[#dfdfdf] mb-6 uppercase tracking-wider border-b border-[#333] pb-4">Equity Curve</h2>
+      <canvas id="pnlChart" height="220"></canvas>
+    </div>
+
+    <!-- Win / Loss Distribution -->
+    <div class="card p-8">
+      <h2 class="text-sm font-bold text-[#dfdfdf] mb-6 uppercase tracking-wider border-b border-[#333] pb-4">Execution Breakdown</h2>
+      <canvas id="winLossChart" height="220"></canvas>
+    </div>
+
+    <!-- P&L by Symbol -->
+    <div class="card p-0 lg:col-span-2 overflow-hidden">
+      <div class="p-6 border-b border-[#333] bg-[#1a1a1a]">
+        <h2 class="text-sm font-bold text-[#dfdfdf] uppercase tracking-wider">Asset Performance</h2>
+      </div>
+      {% if pnl_by_symbol %}
+      <div class="overflow-x-auto">
+        <table class="w-full text-[13px]">
+          <thead>
+            <tr class="bg-[#202020] border-b border-[#333]">
+              <th class="px-6 py-3 text-left">Instrument</th>
+              <th class="px-6 py-3 text-right">Trades Count</th>
+              <th class="px-6 py-3 text-right">Cumulative P&L</th>
+              <th class="px-6 py-3 text-right">Per-Trade Avg</th>
+              <th class="px-6 py-3 text-left w-56">Visual Scale</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% set max_abs = pnl_by_symbol | map(attribute='total_pnl') | map('abs') | max %}
+            {% for s in pnl_by_symbol %}
+            <tr class="hover:bg-[#252525] border-b border-[#2a2a2a] transition-colors last:border-0">
+              <td class="px-6 py-3 font-semibold text-[#dfdfdf]">{{ s.tradingsymbol }}</td>
+              <td class="px-6 py-3 text-right text-[#9b9b9b] font-mono">{{ s.trades }}</td>
+              <td class="px-6 py-3 text-right font-medium tracking-wide
+                {% if s.total_pnl >= 0 %}pnl-pos{% else %}pnl-neg{% endif %}">
+                ₹{{ s.total_pnl | round(2) }}
+              </td>
+              <td class="px-6 py-3 text-right text-[#9b9b9b] font-mono">₹{{ s.avg_pnl | round(2) }}</td>
+              <td class="px-6 py-3 w-56">
+                {% set pct = ((s.total_pnl | abs) / (max_abs or 1) * 100) | round(0) | int %}
+                <div class="h-1.5 rounded-none bg-[#333] overflow-hidden">
+                  <div class="h-full rounded-none {% if s.total_pnl >= 0 %}bg-[#4caf50]{% else %}bg-[#eb5350]{% endif %}"
+                       style="width: {{ pct }}%"></div>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p class="text-[#777] text-sm text-center py-10">Historical data required for analysis.</p>
+      {% endif %}
+    </div>
+
+    <!-- Detailed stats -->
+    <div class="card p-8 border-[#333]">
+      <h2 class="text-sm font-bold text-[#dfdfdf] mb-6 uppercase tracking-wider border-b border-[#333] pb-4">Metrics Deep-Dive</h2>
+      <div class="space-y-4">
+        {% for label, value in [
+          ('Highest Winning Trade', '₹' ~ ((stats.best_trade or 0) | round(2))),
+          ('Max Drawdown (Worst Trade)', '₹' ~ ((stats.worst_trade or 0) | round(2))),
+          ('Average Winning Yield', '₹' ~ ((stats.avg_win or 0) | round(2))),
+          ('Average Loss Per Trade', '₹' ~ ((stats.avg_loss or 0) | round(2))),
+          ('Breakeven (Scratch) Trades', stats.breakeven or 0),
+        ] %}
+        <div class="flex justify-between items-center py-1">
+          <span class="text-[12px] text-[#9b9b9b] font-bold uppercase tracking-wider">{{ label }}</span>
+          <span class="text-[13px] font-mono text-[#dfdfdf]">{{ value }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const pnlData = {{ pnl_over_time | tojson }};
+const bySymbol = {{ pnl_by_symbol | tojson }};
+const stats    = {{ stats | tojson }};
+
+if (pnlData.length) {
+  let cumulative = 0;
+  const labels = pnlData.map(d => d.sell_date);
+  const values = pnlData.map(d => { cumulative += d.daily_pnl; return +cumulative.toFixed(2); });
+
+  new Chart(document.getElementById('pnlChart'), {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [{
+        label: 'Cumulative P&L',
+        data: values,
+        borderColor: values[values.length - 1] >= 0 ? '#4caf50' : '#eb5350',
+        backgroundColor: values[values.length - 1] >= 0
+          ? 'rgba(76,175,80,0.1)' : 'rgba(235,83,80,0.1)',
+        fill: true,
+        tension: 0,
+        pointRadius: values.length < 40 ? 4 : 0,
+        pointBackgroundColor: '#121212',
+        borderWidth: 2,
+        stepped: false
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: '#777', font: {family: 'Inter'} }, grid: { color: '#2a2a2a', drawBorder: false } },
+        y: { ticks: { color: '#777', font: {family: 'Inter'}, callback: v => '₹' + v }, grid: { color: '#2a2a2a', drawBorder: false } }
+      }
+    }
+  });
+} else {
+  document.getElementById('pnlChart').parentElement.innerHTML +=
+    '<p class="text-center text-[#777] text-[13px] py-10 tracking-widest uppercase">No chart data</p>';
+}
+
+new Chart(document.getElementById('winLossChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Wins', 'Losses', 'Breakeven'],
+    datasets: [{
+      data: [stats.wins || 0, stats.losses || 0, stats.breakeven || 0],
+      backgroundColor: ['#4caf50', '#eb5350', '#555555'],
+      borderWidth: 0,
+    }]
+  },
+  options: {
+    responsive: true,
+    cutout: '75%',
+    plugins: {
+      legend: {
+        position: 'bottom',
+        labels: { color: '#dfdfdf', padding: 25, usePointStyle: true, boxWidth: 6, font: {family: 'Inter', weight: '500'} }
+      }
+    }
+  }
+});
+</script>
+{% endblock %}

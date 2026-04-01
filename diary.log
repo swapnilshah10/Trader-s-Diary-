@@ -1,0 +1,170 @@
+2026-04-01 21:57:46,123 [INFO] Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-04-01 21:57:46,124 [INFO] Added job "run_market_close_sync" to job store "default"
+2026-04-01 21:57:46,124 [INFO] Scheduler started
+2026-04-01 21:57:46,124 [INFO] Scheduler started — market close sync at 15:30 Mon-Fri IST
+2026-04-01 21:57:46,124 [INFO] Trader Diary starting on http://0.0.0.0:8080
+2026-04-01 21:57:46,125 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8080
+ * Running on http://192.168.1.40:8080
+2026-04-01 21:57:46,125 [INFO] [33mPress CTRL+C to quit[0m
+2026-04-01 21:57:48,799 [INFO] 127.0.0.1 - - [01/Apr/2026 21:57:48] "GET /health HTTP/1.1" 200 -
+2026-04-01 22:00:05,075 [INFO] Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-04-01 22:00:05,075 [INFO] Added job "run_market_close_sync" to job store "default"
+2026-04-01 22:00:05,075 [INFO] Scheduler started
+2026-04-01 22:00:05,076 [INFO] Scheduler started — market close sync at 15:30 Mon-Fri IST
+2026-04-01 22:00:05,076 [INFO] Trader Diary starting on http://0.0.0.0:8080
+2026-04-01 22:00:05,077 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8080
+ * Running on http://192.168.1.40:8080
+2026-04-01 22:00:05,077 [INFO] [33mPress CTRL+C to quit[0m
+2026-04-01 22:00:07,412 [INFO] 127.0.0.1 - - [01/Apr/2026 22:00:07] "GET / HTTP/1.1" 200 -
+2026-04-01 22:00:07,944 [INFO] 127.0.0.1 - - [01/Apr/2026 22:00:07] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-04-01 22:00:11,244 [INFO] 127.0.0.1 - - [01/Apr/2026 22:00:11] "GET /journal/2026-04-01 HTTP/1.1" 200 -
+2026-04-01 22:00:14,394 [INFO] 127.0.0.1 - - [01/Apr/2026 22:00:14] "GET / HTTP/1.1" 200 -
+2026-04-01 22:00:21,640 [INFO] 3:30 PM sync started
+2026-04-01 22:00:22,574 [INFO] Sync done: 9 open, 0 closed
+2026-04-01 22:00:22,574 [INFO] 127.0.0.1 - - [01/Apr/2026 22:00:22] "POST /api/sync HTTP/1.1" 200 -
+2026-04-01 22:02:32,232 [INFO] Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-04-01 22:02:32,232 [INFO] Added job "run_market_close_sync" to job store "default"
+2026-04-01 22:02:32,232 [INFO] Scheduler started
+2026-04-01 22:02:32,232 [INFO] Scheduler started — market close sync at 15:30 Mon-Fri IST
+2026-04-01 22:02:32,232 [INFO] Trader Diary starting on http://0.0.0.0:8080
+2026-04-01 22:02:32,233 [INFO] Scheduler has been shut down
+2026-04-01 22:02:34,884 [INFO] 127.0.0.1 - - [01/Apr/2026 22:02:34] "GET /health HTTP/1.1" 200 -
+2026-04-01 22:02:38,079 [INFO] Scheduler has been shut down
+2026-04-01 22:02:45,267 [INFO] Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-04-01 22:02:45,268 [INFO] Added job "run_market_close_sync" to job store "default"
+2026-04-01 22:02:45,268 [INFO] Scheduler started
+2026-04-01 22:02:45,268 [INFO] Scheduler started — market close sync at 15:30 Mon-Fri IST
+2026-04-01 22:02:45,268 [INFO] Trader Diary starting on http://0.0.0.0:8080
+2026-04-01 22:02:45,269 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8080
+ * Running on http://192.168.1.40:8080
+2026-04-01 22:02:45,269 [INFO] [33mPress CTRL+C to quit[0m
+2026-04-01 22:02:47,940 [INFO] 127.0.0.1 - - [01/Apr/2026 22:02:47] "GET /health HTTP/1.1" 200 -
+2026-04-01 22:02:52,847 [INFO] 3:30 PM sync started
+2026-04-01 22:02:53,806 [INFO] Sync done: 9 open, 0 closed
+2026-04-01 22:02:53,806 [INFO] 127.0.0.1 - - [01/Apr/2026 22:02:53] "POST /api/sync HTTP/1.1" 200 -
+2026-04-01 22:04:51,577 [INFO] Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-04-01 22:04:51,578 [INFO] Added job "run_market_close_sync" to job store "default"
+2026-04-01 22:04:51,578 [INFO] Scheduler started
+2026-04-01 22:04:51,578 [INFO] Scheduler started — market close sync at 15:30 Mon-Fri IST
+2026-04-01 22:04:51,578 [INFO] Trader Diary starting on http://0.0.0.0:8080
+2026-04-01 22:04:51,579 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8080
+ * Running on http://192.168.1.40:8080
+2026-04-01 22:04:51,579 [INFO] [33mPress CTRL+C to quit[0m
+2026-04-01 22:04:54,239 [INFO] 127.0.0.1 - - [01/Apr/2026 22:04:54] "GET /health HTTP/1.1" 200 -
+2026-04-01 22:04:57,043 [INFO] 3:30 PM sync started
+2026-04-01 22:04:57,891 [INFO] Recorded closed: SENSEX2640269500PE PnL=-2316
+2026-04-01 22:04:58,722 [INFO] Recorded closed: SENSEX2640270100PE PnL=3961
+2026-04-01 22:04:59,677 [INFO] Recorded closed: SENSEX2640270700PE PnL=6307
+2026-04-01 22:05:00,455 [INFO] Recorded closed: SENSEX2640271400PE PnL=-10280
+2026-04-01 22:05:01,283 [INFO] Recorded closed: SENSEX2640272700CE PnL=4793
+2026-04-01 22:05:02,402 [INFO] Recorded closed: SENSEX2640273400CE PnL=-1206
+2026-04-01 22:05:03,432 [INFO] Recorded closed: SENSEX2640274100CE PnL=599
+2026-04-01 22:05:04,366 [INFO] Recorded closed: SENSEX2640274800CE PnL=-1084
+2026-04-01 22:05:05,263 [INFO] Recorded closed: JSWSTEEL26APR1150CE PnL=-5737.5
+2026-04-01 22:05:06,046 [INFO] Recorded closed: JSWSTEEL26APR1200CE PnL=1856.25
+2026-04-01 22:05:06,900 [INFO] Sync done: 9 open, 10 closed
+2026-04-01 22:05:06,901 [INFO] 127.0.0.1 - - [01/Apr/2026 22:05:06] "POST /api/sync HTTP/1.1" 200 -
+2026-04-01 22:05:18,965 [INFO] 127.0.0.1 - - [01/Apr/2026 22:05:18] "GET / HTTP/1.1" 200 -
+2026-04-01 22:05:40,616 [INFO] 127.0.0.1 - - [01/Apr/2026 22:05:40] "GET / HTTP/1.1" 200 -
+2026-04-01 22:05:52,984 [INFO] 127.0.0.1 - - [01/Apr/2026 22:05:52] "GET /trades/2 HTTP/1.1" 200 -
+2026-04-01 22:06:02,615 [INFO] 127.0.0.1 - - [01/Apr/2026 22:06:02] "GET /trades HTTP/1.1" 200 -
+2026-04-01 22:06:16,016 [INFO] 127.0.0.1 - - [01/Apr/2026 22:06:16] "GET / HTTP/1.1" 200 -
+2026-04-01 22:06:24,906 [INFO] 127.0.0.1 - - [01/Apr/2026 22:06:24] "GET /journal/2026-04-01 HTTP/1.1" 200 -
+2026-04-01 22:07:10,425 [INFO] 127.0.0.1 - - [01/Apr/2026 22:07:10] "[32mPOST /journal/2026-04-01 HTTP/1.1[0m" 302 -
+2026-04-01 22:07:10,429 [INFO] 127.0.0.1 - - [01/Apr/2026 22:07:10] "GET /journal/2026-04-01 HTTP/1.1" 200 -
+2026-04-01 22:07:13,174 [INFO] 127.0.0.1 - - [01/Apr/2026 22:07:13] "GET /journal HTTP/1.1" 200 -
+2026-04-01 22:07:15,978 [INFO] 127.0.0.1 - - [01/Apr/2026 22:07:15] "GET /analytics HTTP/1.1" 200 -
+2026-04-01 22:07:26,353 [INFO] 127.0.0.1 - - [01/Apr/2026 22:07:26] "GET / HTTP/1.1" 200 -
+2026-04-01 22:12:55,325 [INFO] Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-04-01 22:12:55,326 [INFO] Added job "run_market_close_sync" to job store "default"
+2026-04-01 22:12:55,326 [INFO] Scheduler started
+2026-04-01 22:12:55,326 [INFO] Scheduler started — market close sync at 15:30 Mon-Fri IST
+2026-04-01 22:12:55,326 [INFO] Trader Diary starting on http://0.0.0.0:8080
+2026-04-01 22:12:55,327 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8080
+ * Running on http://192.168.1.40:8080
+2026-04-01 22:12:55,327 [INFO] [33mPress CTRL+C to quit[0m
+2026-04-01 22:12:57,979 [INFO] 127.0.0.1 - - [01/Apr/2026 22:12:57] "GET /health HTTP/1.1" 200 -
+2026-04-01 22:13:04,302 [INFO] 127.0.0.1 - - [01/Apr/2026 22:13:04] "GET /api/strategies/detect HTTP/1.1" 200 -
+2026-04-01 22:13:29,431 [INFO] 127.0.0.1 - - [01/Apr/2026 22:13:29] "GET / HTTP/1.1" 200 -
+2026-04-01 22:13:32,682 [INFO] 127.0.0.1 - - [01/Apr/2026 22:13:32] "GET /strategies HTTP/1.1" 200 -
+2026-04-01 22:13:34,699 [INFO] 127.0.0.1 - - [01/Apr/2026 22:13:34] "GET /api/strategies/detect HTTP/1.1" 200 -
+2026-04-01 22:13:38,438 [INFO] 127.0.0.1 - - [01/Apr/2026 22:13:38] "POST /api/strategies/create HTTP/1.1" 200 -
+2026-04-01 22:13:38,444 [INFO] 127.0.0.1 - - [01/Apr/2026 22:13:38] "POST /api/strategies/create HTTP/1.1" 200 -
+2026-04-01 22:13:38,451 [INFO] 127.0.0.1 - - [01/Apr/2026 22:13:38] "POST /api/strategies/create HTTP/1.1" 200 -
+2026-04-01 22:13:38,466 [INFO] 127.0.0.1 - - [01/Apr/2026 22:13:38] "GET /strategies HTTP/1.1" 200 -
+2026-04-01 22:13:50,376 [INFO] 127.0.0.1 - - [01/Apr/2026 22:13:50] "GET /strategies/1 HTTP/1.1" 200 -
+2026-04-01 22:14:10,167 [INFO] 127.0.0.1 - - [01/Apr/2026 22:14:10] "[32mPOST /strategies/1/update HTTP/1.1[0m" 302 -
+2026-04-01 22:14:10,172 [INFO] 127.0.0.1 - - [01/Apr/2026 22:14:10] "GET /strategies/1 HTTP/1.1" 200 -
+2026-04-01 22:14:17,075 [INFO] 127.0.0.1 - - [01/Apr/2026 22:14:17] "GET /strategies HTTP/1.1" 200 -
+2026-04-01 22:14:20,277 [INFO] 127.0.0.1 - - [01/Apr/2026 22:14:20] "GET /api/strategies/detect HTTP/1.1" 200 -
+2026-04-01 22:14:26,576 [INFO] 127.0.0.1 - - [01/Apr/2026 22:14:26] "GET /strategies/1 HTTP/1.1" 200 -
+2026-04-01 22:21:01,088 [INFO] 127.0.0.1 - - [01/Apr/2026 22:21:01] "GET / HTTP/1.1" 200 -
+2026-04-01 22:35:52,930 [INFO] 127.0.0.1 - - [01/Apr/2026 22:35:52] "GET / HTTP/1.1" 200 -
+2026-04-01 22:35:53,652 [INFO] 127.0.0.1 - - [01/Apr/2026 22:35:53] "GET / HTTP/1.1" 200 -
+2026-04-01 22:35:53,868 [INFO] 127.0.0.1 - - [01/Apr/2026 22:35:53] "GET / HTTP/1.1" 200 -
+2026-04-01 22:35:54,044 [INFO] 127.0.0.1 - - [01/Apr/2026 22:35:54] "GET / HTTP/1.1" 200 -
+2026-04-01 22:35:54,228 [INFO] 127.0.0.1 - - [01/Apr/2026 22:35:54] "GET / HTTP/1.1" 200 -
+2026-04-01 22:35:54,403 [INFO] 127.0.0.1 - - [01/Apr/2026 22:35:54] "GET / HTTP/1.1" 200 -
+2026-04-01 22:35:54,584 [INFO] 127.0.0.1 - - [01/Apr/2026 22:35:54] "GET / HTTP/1.1" 200 -
+2026-04-01 22:35:54,751 [INFO] 127.0.0.1 - - [01/Apr/2026 22:35:54] "GET / HTTP/1.1" 200 -
+2026-04-01 22:35:55,229 [INFO] 127.0.0.1 - - [01/Apr/2026 22:35:55] "GET / HTTP/1.1" 200 -
+2026-04-01 22:35:55,407 [INFO] 127.0.0.1 - - [01/Apr/2026 22:35:55] "GET / HTTP/1.1" 200 -
+2026-04-01 22:35:55,595 [INFO] 127.0.0.1 - - [01/Apr/2026 22:35:55] "GET / HTTP/1.1" 200 -
+2026-04-01 22:36:04,608 [INFO] Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-04-01 22:36:04,608 [INFO] Added job "run_market_close_sync" to job store "default"
+2026-04-01 22:36:04,608 [INFO] Scheduler started
+2026-04-01 22:36:04,608 [INFO] Scheduler started — market close sync at 15:30 Mon-Fri IST
+2026-04-01 22:36:04,608 [INFO] Trader Diary starting on http://0.0.0.0:8080
+2026-04-01 22:36:04,609 [INFO] Scheduler has been shut down
+2026-04-01 22:36:12,534 [INFO] Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-04-01 22:36:12,534 [INFO] Added job "run_market_close_sync" to job store "default"
+2026-04-01 22:36:12,534 [INFO] Scheduler started
+2026-04-01 22:36:12,535 [INFO] Scheduler started — market close sync at 15:30 Mon-Fri IST
+2026-04-01 22:36:12,535 [INFO] Trader Diary starting on http://0.0.0.0:8080
+2026-04-01 22:36:12,535 [INFO] Scheduler has been shut down
+2026-04-01 22:36:45,958 [INFO] Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-04-01 22:36:45,959 [INFO] Added job "run_market_close_sync" to job store "default"
+2026-04-01 22:36:45,959 [INFO] Scheduler started
+2026-04-01 22:36:45,959 [INFO] Scheduler started — market close sync at 15:30 Mon-Fri IST
+2026-04-01 22:36:45,959 [INFO] Trader Diary starting on http://0.0.0.0:8080
+2026-04-01 22:36:45,960 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8080
+ * Running on http://192.168.1.40:8080
+2026-04-01 22:36:45,960 [INFO] [33mPress CTRL+C to quit[0m
+2026-04-01 22:36:48,876 [INFO] 127.0.0.1 - - [01/Apr/2026 22:36:48] "GET / HTTP/1.1" 200 -
+2026-04-01 22:36:52,953 [INFO] 127.0.0.1 - - [01/Apr/2026 22:36:52] "GET /analytics HTTP/1.1" 200 -
+2026-04-01 22:36:57,604 [INFO] 127.0.0.1 - - [01/Apr/2026 22:36:57] "GET /journal HTTP/1.1" 200 -
+2026-04-01 22:36:59,630 [INFO] 127.0.0.1 - - [01/Apr/2026 22:36:59] "GET /underlyings HTTP/1.1" 200 -
+2026-04-01 22:37:16,988 [INFO] 127.0.0.1 - - [01/Apr/2026 22:37:16] "GET /trades HTTP/1.1" 200 -
+2026-04-01 22:37:18,691 [INFO] 127.0.0.1 - - [01/Apr/2026 22:37:18] "GET /strategies HTTP/1.1" 200 -
+2026-04-01 22:37:21,058 [INFO] 127.0.0.1 - - [01/Apr/2026 22:37:21] "GET / HTTP/1.1" 200 -
+2026-04-01 22:37:35,178 [INFO] Scheduler has been shut down
+2026-04-01 22:44:17,234 [INFO] Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-04-01 22:44:17,234 [INFO] Added job "run_market_close_sync" to job store "default"
+2026-04-01 22:44:17,234 [INFO] Scheduler started
+2026-04-01 22:44:17,235 [INFO] Scheduler started — market close sync at 15:30 Mon-Fri IST
+2026-04-01 22:44:17,235 [INFO] Trader Diary starting on http://0.0.0.0:8080
+2026-04-01 22:44:17,236 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8080
+ * Running on http://192.168.1.40:8080
+2026-04-01 22:44:17,236 [INFO] [33mPress CTRL+C to quit[0m
+2026-04-01 22:44:20,182 [INFO] 127.0.0.1 - - [01/Apr/2026 22:44:20] "GET /strategies HTTP/1.1" 200 -
+2026-04-01 22:45:26,870 [INFO] 127.0.0.1 - - [01/Apr/2026 22:45:26] "GET /trades HTTP/1.1" 200 -
+2026-04-01 22:45:54,459 [INFO] 127.0.0.1 - - [01/Apr/2026 22:45:54] "GET /underlyings HTTP/1.1" 200 -
+2026-04-01 22:46:32,996 [INFO] 127.0.0.1 - - [01/Apr/2026 22:46:32] "GET /journal HTTP/1.1" 200 -
+2026-04-01 22:46:34,078 [INFO] 127.0.0.1 - - [01/Apr/2026 22:46:34] "GET /analytics HTTP/1.1" 200 -
+2026-04-01 22:46:35,755 [INFO] 127.0.0.1 - - [01/Apr/2026 22:46:35] "GET /journal HTTP/1.1" 200 -
+2026-04-01 22:46:38,093 [INFO] 127.0.0.1 - - [01/Apr/2026 22:46:38] "GET /analytics HTTP/1.1" 200 -
+2026-04-01 22:46:48,463 [INFO] 127.0.0.1 - - [01/Apr/2026 22:46:48] "GET / HTTP/1.1" 200 -

@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Trades — Trader Diary{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-2xl font-bold text-[#dfdfdf]">Trades</h1>
+      <p class="text-[12px] text-[#9b9b9b] uppercase tracking-wider mt-1">{{ stats.total_trades or 0 }} RECORDS</p>
+    </div>
+
+    <!-- Filter -->
+    <form method="get" class="flex gap-2">
+      <input type="text" name="symbol" value="{{ symbol }}"
+             placeholder="Search symbol..."
+             class="px-3 py-1.5 text-sm w-48 shadow-sm" />
+      <button type="submit" class="btn-primary py-1.5 px-4">
+        Search
+      </button>
+      {% if symbol %}
+      <a href="/trades" class="btn-secondary py-1.5 px-4 flex items-center">
+        Clear
+      </a>
+      {% endif %}
+    </form>
+  </div>
+
+  <!-- Stats pills -->
+  <div class="flex flex-wrap gap-2 text-[11px] font-medium tracking-wide uppercase">
+    {% macro pill(label, value, color='text-[#dfdfdf]') %}
+    <div class="card px-4 py-2 flex items-center gap-2">
+      <span class="text-[#777]">{{ label }}:</span>
+      <span class="{{ color }}">{{ value }}</span>
+    </div>
+    {% endmacro %}
+    {{ pill('Cumulative P&L', '₹' ~ ((stats.total_pnl or 0) | round(2)), 'pnl-pos' if (stats.total_pnl or 0) >= 0 else 'pnl-neg') }}
+    {{ pill('Wins', stats.wins or 0, 'pnl-pos') }}
+    {{ pill('Losses', stats.losses or 0, 'pnl-neg') }}
+    {% set wr = ((stats.wins or 0) / (stats.total_trades or 1) * 100) | round(1) %}
+    {{ pill('Win Rate', wr ~ '%') }}
+    {{ pill('Best', '₹' ~ ((stats.best_trade or 0) | round(2)), 'pnl-pos') }}
+    {{ pill('Worst', '₹' ~ ((stats.worst_trade or 0) | round(2)), 'pnl-neg') }}
+  </div>
+
+  <!-- Table -->
+  <div class="card p-0 overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-[13px]">
+        <thead>
+          <tr class="bg-[#1a1a1a] border-b border-[#333]">
+            <th class="px-5 py-3 text-left">#</th>
+            <th class="px-5 py-3 text-left">Symbol</th>
+            <th class="px-5 py-3 text-left">Product</th>
+            <th class="px-5 py-3 text-right">Qty</th>
+            <th class="px-5 py-3 text-right">Buy</th>
+            <th class="px-5 py-3 text-right">Sell</th>
+            <th class="px-5 py-3 text-right">P&L</th>
+            <th class="px-5 py-3 text-right">Buy Date</th>
+            <th class="px-5 py-3 text-right">Sell Date</th>
+            <th class="px-5 py-3 text-left">Setup</th>
+            <th class="px-5 py-3 text-center">Rating</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in trades %}
+          <tr class="hover:bg-[#252525] transition-colors cursor-pointer border-b border-[#2a2a2a] last:border-0"
+              onclick="window.location='/trades/{{ t.id }}'">
+            <td class="px-5 py-3 text-[#777] font-mono text-xs">{{ t.id }}</td>
+            <td class="px-5 py-3">
+              <span class="font-medium text-[#dfdfdf]">{{ t.tradingsymbol }}</span>
+              <span class="text-[10px] text-[#777] ml-2">{{ t.exchange }}</span>
+            </td>
+            <td class="px-5 py-3 text-[#9b9b9b]">{{ t.product or '—' }}</td>
+            <td class="px-5 py-3 text-right text-[#dfdfdf]">{{ t.quantity }}</td>
+            <td class="px-5 py-3 text-right text-[#9b9b9b]">{{ t.buy_price | round(2) }}</td>
+            <td class="px-5 py-3 text-right text-[#9b9b9b]">{{ t.sell_price | round(2) }}</td>
+            <td class="px-5 py-3 text-right font-medium
+              {% if t.pnl >= 0 %}pnl-pos{% else %}pnl-neg{% endif %}">
+              ₹{{ t.pnl | round(2) }}
+            </td>
+            <td class="px-5 py-3 text-right text-[#777]">{{ t.buy_date }}</td>
+            <td class="px-5 py-3 text-right text-[#777]">{{ t.sell_date }}</td>
+            <td class="px-5 py-3 text-[#9b9b9b]">
+              {% if t.setup %}
+              <span class="px-2 py-0.5 rounded text-[10px] bg-[#2a2a2a] text-[#dfdfdf] border border-[#444] uppercase tracking-wider">{{ t.setup }}</span>
+              {% else %}—{% endif %}
+            </td>
+            <td class="px-5 py-3 text-center">
+              {% if t.rating %}<span class="text-[#cfcfcf] tracking-widest">{{ '✦' * t.rating }}</span>
+              {% else %}<span class="text-[#555]">—</span>{% endif %}
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="11" class="px-5 py-16 text-center text-[#777]">
+              No trades found{% if symbol %} for <span class="text-[#dfdfdf]">{{ symbol }}</span>{% endif %}.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    {% if page > 1 or has_next %}
+    <div class="flex justify-between items-center px-6 py-4 bg-[#1e1e1e]">
+      <a href="?page={{ page - 1 }}&symbol={{ symbol }}"
+         class="text-xs font-semibold text-accent hover:underline uppercase tracking-wide {% if page <= 1 %}invisible{% endif %}">
+        PREV
+      </a>
+      <span class="text-[11px] text-[#777] tracking-wider uppercase border border-[#333] px-3 py-1 rounded">Page {{ page }}</span>
+      <a href="?page={{ page + 1 }}&symbol={{ symbol }}"
+         class="text-xs font-semibold text-accent hover:underline uppercase tracking-wide {% if not has_next %}invisible{% endif %}">
+        NEXT
+      </a>
+    </div>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

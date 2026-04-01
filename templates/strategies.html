@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+{% block title %}Strategies — Trader Diary{% endblock %}
+
+{% block content %}
+<div class="space-y-6" x-data="strategiesPage()">
+
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-2xl font-bold text-[#dfdfdf]">Strategies</h1>
+      <p class="text-[12px] text-[#9b9b9b] uppercase tracking-wider mt-1">Multi-leg positions & groups</p>
+    </div>
+    <button onclick="openDetectModal()" class="btn-primary flex items-center gap-1.5 shadow-sm">
+      <span class="text-lg leading-none">+</span> Auto-Detect
+    </button>
+  </div>
+
+  {% if strategies %}
+  <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+    {% for s in strategies %}
+    {% set pnl = s.total_pnl or 0 %}
+    <a href="/strategies/{{ s.id }}"
+       class="card p-6 block border-t-[3px] {% if pnl > 0 %}border-t-[#4caf50]{% elif pnl < 0 %}border-t-[#eb5350]{% else %}border-t-[#555]{% endif %} transition-all hover:bg-[#252525] group shadow-xl">
+      <div class="flex items-start justify-between mb-5">
+        <div>
+          <p class="font-bold text-[#dfdfdf] tracking-tight text-[15px] group-hover:text-accent transition-colors">{{ s.name }}</p>
+          <p class="text-[10px] text-[#777] uppercase tracking-widest mt-1.5 font-bold">
+            {{ s.strategy_type or '—' }} · {{ s.leg_count }} LEGS
+          </p>
+        </div>
+        <span class="text-[18px] font-bold tracking-tight {% if pnl > 0 %}pnl-pos{% elif pnl < 0 %}pnl-neg{% endif %}">
+          {% if pnl > 0 %}+{% endif %}₹{{ pnl | round(2) }}
+        </span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-y-4 gap-x-2 text-[12px] mt-4 pt-4 border-t border-[#333]">
+        <div>
+          <p class="text-[#777] font-bold uppercase tracking-widest mb-1 text-[10px]">Open P&L</p>
+          <p class="font-mono {% if (s.open_pnl or 0) > 0 %}pnl-pos{% elif (s.open_pnl or 0) < 0 %}pnl-neg{% endif %}">
+            ₹{{ (s.open_pnl or 0) | round(2) }}
+          </p>
+        </div>
+        <div>
+          <p class="text-[#777] font-bold uppercase tracking-widest mb-1 text-[10px]">Closed P&L</p>
+          <p class="font-mono {% if (s.closed_pnl or 0) > 0 %}pnl-pos{% elif (s.closed_pnl or 0) < 0 %}pnl-neg{% endif %}">
+            ₹{{ (s.closed_pnl or 0) | round(2) }}
+          </p>
+        </div>
+        <div>
+          <p class="text-[#777] font-bold uppercase tracking-widest mb-1 text-[10px]">Asset</p>
+          <p class="font-semibold text-[#dfdfdf]">{{ s.underlying or '—' }}</p>
+        </div>
+        <div>
+          <p class="text-[#777] font-bold uppercase tracking-widest mb-1 text-[10px]">Expiry</p>
+          <p class="font-mono text-[#dfdfdf]">{{ s.expiry or '—' }}</p>
+        </div>
+      </div>
+      
+      <div class="mt-4 pt-3 border-t border-[#2a2a2a] text-right">
+         <span class="text-[10px] px-2 py-0.5 border rounded-sm tracking-widest uppercase font-bold
+          {% if s.status == 'open' %}border-[#4caf50] text-[#4caf50]{% else %}border-[#555] text-[#555]{% endif %}">
+          {{ s.status }}
+        </span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="card p-16 text-center border-dashed border-[#444] bg-transparent">
+    <p class="text-[#dfdfdf] font-semibold text-sm tracking-wide bg-[#1a1a1a] inline-block px-4 py-1.5 rounded-sm border border-[#333]">No strategies grouped yet.</p>
+    <p class="text-[#777] text-[13px] mt-4 mb-6 tracking-wide">Click the button below to intelligently auto-group your single legs.</p>
+    <button onclick="openDetectModal()" class="btn-primary">
+      Auto-Detect Strategies
+    </button>
+  </div>
+  {% endif %}
+
+</div>
+
+<!-- Auto-Detect Modal -->
+<div id="detectModal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+  <div class="card w-full max-w-3xl max-h-[85vh] overflow-y-auto p-8 border-[#444] shadow-2xl">
+    <div class="flex items-center justify-between mb-6 pb-4 border-b border-[#333]">
+      <h2 class="text-sm font-bold tracking-widest uppercase text-[#dfdfdf]">Auto-Detected Groups</h2>
+      <button onclick="closeDetectModal()" class="text-[#777] hover:text-[#dfdfdf] text-lg font-bold">✕</button>
+    </div>
+
+    <div id="detectResults" class="space-y-4">
+      <p class="text-[#777] text-[13px] font-bold tracking-widest uppercase text-center py-10 border border-[#333] border-dashed">Scanning engine running...</p>
+    </div>
+
+    <div class="mt-8 flex justify-end gap-3 pt-5 border-t border-[#333]">
+      <button onclick="closeDetectModal()" class="btn-secondary">
+        Cancel
+      </button>
+      <button id="saveAllBtn" onclick="saveAll()" disabled class="btn-primary disabled:opacity-30 disabled:cursor-not-allowed border outline-none">
+        Commit Selected
+      </button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let _suggestions = [];
+
+async function openDetectModal() {
+  document.getElementById('detectModal').classList.remove('hidden');
+  document.getElementById('detectResults').innerHTML =
+    '<p class="text-[#777] text-[13px] font-bold tracking-widest uppercase text-center py-10 border border-[#333] border-dashed">Processing legs...</p>';
+  document.getElementById('saveAllBtn').disabled = true;
+
+  try {
+    const r = await fetch('/api/strategies/detect');
+    _suggestions = await r.json();
+    renderSuggestions(_suggestions);
+  } catch(e) {
+    document.getElementById('detectResults').innerHTML =
+      `<p class="text-[#eb5350] text-[13px] font-bold text-center">${e}</p>`;
+  }
+}
+
+function closeDetectModal() {
+  document.getElementById('detectModal').classList.add('hidden');
+}
+
+function renderSuggestions(sgs) {
+  const el = document.getElementById('detectResults');
+  if (!sgs.length) {
+    el.innerHTML = '<p class="text-[#777] text-[13px] font-bold text-center py-10 border border-[#333] border-dashed uppercase tracking-widest">No coherent structures found.</p>';
+    return;
+  }
+  document.getElementById('saveAllBtn').disabled = false;
+  el.innerHTML = sgs.map((s, i) => `
+    <div class="card border-[#333] p-0 overflow-hidden mb-4">
+      <div class="bg-[#1a1a1a] p-4 border-b border-[#333] flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <input type="checkbox" id="sg_${i}" checked class="accent-[#387ed1] w-4 h-4 cursor-pointer" />
+          <input type="text" id="sgname_${i}" value="${s.suggested_name}"
+            class="bg-[#121212] border border-[#444] rounded-sm px-3 py-1.5 text-[13px] font-bold text-[#dfdfdf] w-64 focus:border-accent" />
+        </div>
+        <span class="text-[10px] text-accent font-bold px-2 py-0.5 border border-accent rounded-sm uppercase tracking-widest">${s.strategy_type}</span>
+      </div>
+      <div class="p-4 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3 bg-[#1e1e1e]">
+        ${s.legs.map(l => `
+          <div class="flex justify-between items-center py-1 border-b border-[#2a2a2a] last:border-none text-[12px]">
+            <span class="text-[#dfdfdf] font-mono">${l.tradingsymbol}</span>
+            <span class="${l.quantity > 0 ? 'text-[#4caf50]' : 'text-[#eb5350]'} font-bold">
+              ${l.quantity > 0 ? 'BUY' : 'SELL'} ${Math.abs(l.quantity)}
+              <span class="text-[#777] font-mono ml-1">@ ${l.average_price.toFixed(2)}</span>
+            </span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+async function saveAll() {
+  const btn = document.getElementById('saveAllBtn');
+  btn.textContent = 'Saving...';
+  btn.disabled = true;
+
+  for (let i = 0; i < _suggestions.length; i++) {
+    const checked = document.getElementById(`sg_${i}`)?.checked;
+    if (!checked) continue;
+    const s = _suggestions[i];
+    const name = document.getElementById(`sgname_${i}`).value;
+    await fetch('/api/strategies/create', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name,
+        strategy_type: s.strategy_type,
+        underlying: s.underlying,
+        expiry: s.expiry,
+        leg_ids: s.legs.map(l => l.id),
+      }),
+    });
+  }
+
+  closeDetectModal();
+  window.location.reload();
+}
+</script>
+{% endblock %}

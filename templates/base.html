@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Trader Diary{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            surface: '#121212',
+            card:    '#1e1e1e',
+            border:  '#333333',
+            accent:  '#387ed1',
+            green:   '#4caf50',
+            red:     '#eb5350',
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    body { background-color: #121212; font-family: 'Inter', sans-serif; color: #dfdfdf; }
+    .card { background: #1e1e1e; border: 1px solid #333333; border-radius: 4px; }
+    .pnl-pos { color: #4caf50; }
+    .pnl-neg { color: #eb5350; }
+    .pnl-zero { color: #9b9b9b; }
+    input, textarea, select {
+      background: #1e1e1e !important;
+      border: 1px solid #333333 !important;
+      color: #dfdfdf !important;
+      border-radius: 3px !important;
+      transition: border-color 0.2s;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: #387ed1 !important;
+      outline: none !important;
+      box-shadow: none !important;
+    }
+    .flash-success { background: rgba(76, 175, 80, 0.1); border: 1px solid #4caf50; color: #4caf50; }
+    .flash-error   { background: rgba(235, 83, 80, 0.1); border: 1px solid #eb5350; color: #eb5350; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #121212; }
+    ::-webkit-scrollbar-thumb { background: #333333; border-radius: 3px; }
+    table { width: 100%; text-align: left; border-collapse: collapse; }
+    th { color: #9b9b9b; font-weight: 500; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; padding-bottom: 12px; }
+    td { border-bottom: 1px solid #2a2a2a; padding: 12px 0; }
+    tr:last-child td { border-bottom: none; }
+    .btn-primary { background: #387ed1; color: white; border-radius: 3px; padding: 8px 16px; font-weight: 500; transition: opacity 0.2s; }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-secondary { background: transparent; color: #dfdfdf; border: 1px solid #333333; border-radius: 3px; padding: 8px 16px; font-weight: 500; transition: border-color 0.2s; }
+    .btn-secondary:hover { border-color: #555555; }
+  </style>
+</head>
+<body class="text-[#dfdfdf] min-h-screen">
+
+  <div class="flex h-screen overflow-hidden">
+    <!-- Sidebar -->
+    <nav class="w-60 flex-shrink-0 bg-[#1e1e1e] border-r border-[#333] flex flex-col pt-8 pb-6">
+      <div class="mb-8 px-6">
+        <span class="text-xl font-bold tracking-tight text-[#dfdfdf]">TRADER<span class="text-accent ml-1">DIARY</span></span>
+        <p class="text-[10px] text-[#9b9b9b] mt-1 tracking-widest uppercase">Personal Analytics</p>
+      </div>
+
+      <div class="flex-1 px-3 space-y-1">
+      {% set nav = [
+        ('/', 'Dashboard'),
+        ('/strategies', 'Strategies'),
+        ('/trades', 'Trades'),
+        ('/underlyings', 'Underlyings'),
+        ('/journal', 'Journal'),
+        ('/analytics', 'Analytics'),
+      ] %}
+      {% for href, label in nav %}
+      <a href="{{ href }}"
+         class="flex items-center px-4 py-2.5 rounded text-[13px] transition-colors
+                {% if request.path == href %}text-accent bg-[#2a2a2a] font-medium{% else %}text-[#9b9b9b] hover:text-[#dfdfdf] hover:bg-[#252525]{% endif %}">
+        {{ label }}
+      </a>
+      {% endfor %}
+      </div>
+
+      <div class="mt-auto px-6 pt-4 border-t border-[#333]">
+        <button onclick="triggerSync(event)"
+          class="w-full flex items-center justify-center py-2 rounded text-[13px] text-[#9b9b9b] border border-[#333] hover:text-[#dfdfdf] hover:border-[#555] transition-colors">
+          Sync Manually
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main content container -->
+    <main class="flex-1 overflow-y-auto bg-[#121212]">
+      <div class="max-w-6xl mx-auto p-8">
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% for cat, msg in messages %}
+            <div class="mb-6 px-4 py-3 text-sm flash-{{ cat }} rounded">{{ msg }}</div>
+          {% endfor %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+  </div>
+
+  <script>
+    async function triggerSync(event) {
+      const btn = event.currentTarget;
+      const originalText = btn.textContent;
+      btn.textContent = 'Syncing...';
+      btn.disabled = true;
+      try {
+        const r = await fetch('/api/sync', { method: 'POST' });
+        const d = await r.json();
+        btn.textContent = d.status === 'ok' ? 'Synced' : 'Error';
+      } catch(e) {
+        btn.textContent = 'Failed';
+      }
+      setTimeout(() => { btn.textContent = originalText; btn.disabled = false; }, 3000);
+    }
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

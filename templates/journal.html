@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Journal — Trader Diary{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-2xl font-bold text-[#dfdfdf]">Market Journal</h1>
+      <p class="text-[12px] text-[#9b9b9b] uppercase tracking-wider mt-1">Daily analysis & psychological tracking</p>
+    </div>
+    <a href="/journal/{{ today }}" class="btn-primary flex items-center gap-2">
+      <span class="text-lg leading-none">+</span> New Entry
+    </a>
+  </div>
+
+  <!-- Journal cards -->
+  <div class="space-y-4">
+    {% for e in entries %}
+    {% set bias_styles = {
+      'bullish':  ('border-[#4caf50]', 'bg-[rgba(76,175,80,0.05)]', 'text-[#4caf50]', 'BULLISH'),
+      'bearish':  ('border-[#eb5350]', 'bg-[rgba(235,83,80,0.05)]', 'text-[#eb5350]', 'BEARISH'),
+      'neutral':  ('border-yellow-500','bg-[rgba(234,179,8,0.05)]', 'text-yellow-500', 'NEUTRAL'),
+      'sideways': ('border-[#387ed1]', 'bg-[rgba(56,126,209,0.05)]','text-[#387ed1]', 'SIDEWAYS'),
+    } %}
+    {% set bs = bias_styles.get(e.nifty_bias, ('border-[#333]', 'bg-[#1e1e1e]', 'text-[#9b9b9b]', 'NO BIAS')) %}
+    <a href="/journal/{{ e.entry_date }}"
+       class="block card border-l-4 {{ bs[0] }} {{ bs[1] }} p-6 hover:border-[#555] transition-all">
+      <div class="flex items-start justify-between gap-6">
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-sm font-bold text-[#dfdfdf] tracking-tight">{{ e.entry_date }}</span>
+            <span class="text-[10px] {{ bs[2] }} font-bold tracking-widest border {{ bs[0] }} px-2 py-0.5 rounded-sm">{{ bs[3] }}</span>
+            {% if e.mood %}
+            <span class="text-[11px] text-[#777] tracking-wider uppercase">· {{ e.mood }}</span>
+            {% endif %}
+          </div>
+          <p class="text-[13px] text-[#cfcfcf] leading-relaxed line-clamp-2 mt-2">{{ e.market_view or 'Blank entry.' }}</p>
+          {% if e.key_levels %}
+          <p class="text-[11px] text-[#9b9b9b] mt-3 tracking-wide">
+            <strong class="text-[#777] uppercase font-semibold mr-1">LEVELS:</strong> {{ e.key_levels[:80] }}{% if e.key_levels | length > 80 %}…{% endif %}
+          </p>
+          {% endif %}
+        </div>
+        {% if e.outcome %}
+        <div class="flex-shrink-0 text-right w-48 hidden md:block border-l border-[#333] pl-6 py-1">
+          <p class="text-[10px] text-[#777] uppercase font-bold tracking-widest mb-1.5">Outcome</p>
+          <p class="text-[12px] text-[#9b9b9b] leading-relaxed">{{ e.outcome[:60] }}{% if e.outcome | length > 60 %}…{% endif %}</p>
+        </div>
+        {% endif %}
+      </div>
+    </a>
+    {% else %}
+    <div class="card p-16 text-center">
+      <p class="text-[#777] text-sm mb-4">You haven't written anything yet.</p>
+      <a href="/journal/{{ today }}" class="btn-primary">Write your first entry</a>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Pagination -->
+  {% if page > 1 or has_next %}
+  <div class="flex justify-between items-center py-4">
+    <a href="?page={{ page - 1 }}"  class="text-[11px] font-bold text-accent hover:underline uppercase tracking-widest {% if page <= 1 %}invisible{% endif %}">
+       PREV
+    </a>
+    <span class="text-[11px] text-[#777] uppercase tracking-widest border border-[#333] px-3 py-1 rounded">Page {{ page }}</span>
+    <a href="?page={{ page + 1 }}" class="text-[11px] font-bold text-accent hover:underline uppercase tracking-widest {% if not has_next %}invisible{% endif %}">
+       NEXT 
+    </a>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}
