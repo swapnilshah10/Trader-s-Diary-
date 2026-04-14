@@ -10,8 +10,17 @@ APScheduler job: runs at 3:30 PM Mon-Fri.
 import logging
 from datetime import date, datetime
 
-from apscheduler.schedulers.background import BackgroundScheduler
 from apscheduler.triggers.cron import CronTrigger
+# To fix Option B, your script would look slightly more like this
+from apscheduler.schedulers.blocking import BlockingScheduler
+
+def run_standalone_daemon():
+    scheduler = BlockingScheduler(timezone="Asia/Kolkata")
+    scheduler.add_job(
+        run_market_close_sync,
+        CronTrigger(hour=15, minute=35, day_of_week="mon-fri", timezone="Asia/Kolkata"),
+    )
+    scheduler.start() # This will block forever and keep the script alive
 
 import db
 import kite_client as kc
@@ -106,18 +115,6 @@ def _do_sync():
     tg.notify_sync_summary(open_count, new_closed)
     logger.info(f"Sync done: {open_count} open, {new_closed} closed")
 
-
-def start_scheduler():
-    scheduler = BackgroundScheduler(timezone="Asia/Kolkata")
-    scheduler.add_job(
-        run_market_close_sync,
-        CronTrigger(hour=16, minute=30, day_of_week="mon-fri", timezone="Asia/Kolkata"),
-        id="market_close_sync",
-        replace_existing=True,
-    )
-    scheduler.start()
-    logger.info("Scheduler started — market close sync at 15:30 Mon-Fri IST")
-    return scheduler
 
 
 if __name__ == "__main__":

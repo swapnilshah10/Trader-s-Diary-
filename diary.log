@@ -168,3 +168,180 @@
 2026-04-01 22:46:35,755 [INFO] 127.0.0.1 - - [01/Apr/2026 22:46:35] "GET /journal HTTP/1.1" 200 -
 2026-04-01 22:46:38,093 [INFO] 127.0.0.1 - - [01/Apr/2026 22:46:38] "GET /analytics HTTP/1.1" 200 -
 2026-04-01 22:46:48,463 [INFO] 127.0.0.1 - - [01/Apr/2026 22:46:48] "GET / HTTP/1.1" 200 -
+2026-04-01 22:51:36,895 [INFO] 127.0.0.1 - - [01/Apr/2026 22:51:36] "GET / HTTP/1.0" 200 -
+2026-04-01 22:51:37,599 [INFO] 127.0.0.1 - - [01/Apr/2026 22:51:37] "[33mGET /favicon.ico HTTP/1.0[0m" 404 -
+2026-04-02 20:18:57,275 [INFO] Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-04-02 20:18:57,276 [INFO] Added job "run_market_close_sync" to job store "default"
+2026-04-02 20:18:57,276 [INFO] Scheduler started
+2026-04-02 20:18:57,276 [INFO] Scheduler started — market close sync at 15:30 Mon-Fri IST
+2026-04-02 20:18:57,276 [INFO] Trader Diary starting on http://0.0.0.0:8080
+2026-04-02 20:18:57,277 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8080
+ * Running on http://192.168.1.40:8080
+2026-04-02 20:18:57,277 [INFO] [33mPress CTRL+C to quit[0m
+2026-04-02 20:19:02,534 [INFO] Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-04-02 20:19:02,534 [INFO] Added job "run_market_close_sync" to job store "default"
+2026-04-02 20:19:02,534 [INFO] Scheduler started
+2026-04-02 20:19:02,535 [INFO] Scheduler started — market close sync at 15:30 Mon-Fri IST
+2026-04-02 20:19:02,535 [INFO] Trader Diary starting on http://0.0.0.0:8080
+2026-04-02 20:19:02,535 [INFO] Scheduler has been shut down
+2026-04-02 20:19:29,779 [INFO] 127.0.0.1 - - [02/Apr/2026 20:19:29] "GET / HTTP/1.1" 200 -
+2026-04-02 20:19:30,187 [INFO] 127.0.0.1 - - [02/Apr/2026 20:19:30] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-04-02 20:25:21,849 [INFO] Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-04-02 20:25:21,850 [INFO] Added job "run_market_close_sync" to job store "default"
+2026-04-02 20:25:21,850 [INFO] Scheduler started
+2026-04-02 20:25:21,850 [INFO] Scheduler started — market close sync at 15:30 Mon-Fri IST
+2026-04-02 20:25:21,850 [INFO] Trader Diary starting on http://0.0.0.0:8080
+2026-04-02 20:25:21,851 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8080
+ * Running on http://192.168.1.40:8080
+2026-04-02 20:25:21,851 [INFO] [33mPress CTRL+C to quit[0m
+2026-04-02 20:25:26,141 [INFO] 127.0.0.1 - - [02/Apr/2026 20:25:26] "GET / HTTP/1.1" 200 -
+2026-04-02 20:25:26,840 [INFO] 127.0.0.1 - - [02/Apr/2026 20:25:26] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-04-02 20:25:27,237 [INFO] Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-04-02 20:25:27,238 [INFO] Added job "run_market_close_sync" to job store "default"
+2026-04-02 20:25:27,238 [INFO] Scheduler started
+2026-04-02 20:25:27,238 [INFO] Scheduler started — market close sync at 15:30 Mon-Fri IST
+2026-04-02 20:25:27,238 [INFO] Trader Diary starting on http://0.0.0.0:8080
+2026-04-02 20:25:27,239 [INFO] Scheduler has been shut down
+2026-04-02 20:25:45,750 [INFO] 127.0.0.1 - - [02/Apr/2026 20:25:45] "GET / HTTP/1.0" 200 -
+2026-04-02 20:25:59,017 [INFO] 127.0.0.1 - - [02/Apr/2026 20:25:59] "GET / HTTP/1.0" 200 -
+2026-04-02 20:25:59,404 [INFO] 127.0.0.1 - - [02/Apr/2026 20:25:59] "[33mGET /favicon.ico HTTP/1.0[0m" 404 -
+2026-04-02 20:26:02,542 [INFO] 3:30 PM sync started
+2026-04-02 20:26:03,505 [INFO] Recorded closed: SENSEX2640271300PE PnL=4595
+2026-04-02 20:26:04,369 [INFO] Recorded closed: SENSEX2640271700CE PnL=1452
+2026-04-02 20:26:05,076 [INFO] Recorded closed: SENSEX2640271700PE PnL=-4234
+2026-04-02 20:26:05,842 [INFO] Recorded closed: SENSEX2640272000CE PnL=-2068
+2026-04-02 20:26:06,659 [INFO] Recorded closed: SENSEX2640272100CE PnL=-205
+2026-04-02 20:26:07,457 [INFO] Recorded closed: SENSEX2640272300PE PnL=-8456
+2026-04-02 20:26:08,187 [INFO] Recorded closed: SENSEX2640272700CE PnL=148
+2026-04-02 20:26:08,960 [INFO] Recorded closed: SENSEX2640272900CE PnL=2225
+2026-04-02 20:26:09,775 [INFO] Recorded closed: SENSEX2640273000CE PnL=-1641
+2026-04-02 20:26:10,627 [INFO] Recorded closed: SENSEX2640273000PE PnL=1061
+2026-04-02 20:26:11,381 [INFO] Recorded closed: SENSEX2640273100CE PnL=-897
+2026-04-02 20:26:12,347 [INFO] Recorded closed: SENSEX2640273300CE PnL=-8070
+2026-04-02 20:26:13,191 [INFO] Recorded closed: SENSEX2640273300PE PnL=19312
+2026-04-02 20:26:13,830 [INFO] Recorded closed: SENSEX2640274400CE PnL=3902
+2026-04-02 20:26:14,662 [INFO] Recorded closed: NIFTY2640722300PE PnL=3240.25
+2026-04-02 20:26:15,393 [INFO] Recorded closed: NIFTY2640722650PE PnL=-2622.75
+2026-04-02 20:26:16,183 [INFO] Recorded closed: NIFTY2640722950PE PnL=25678.25
+2026-04-02 20:26:16,946 [INFO] Recorded closed: NIFTY2640723000CE PnL=-2310.75
+2026-04-02 20:26:17,731 [INFO] Recorded closed: NIFTY2640723050PE PnL=-27859
+2026-04-02 20:26:18,439 [INFO] Recorded closed: NIFTY2641323550CE PnL=-24540.75
+2026-04-02 20:26:19,171 [INFO] Recorded closed: NIFTY2641323700CE PnL=20738.25
+2026-04-02 20:26:19,866 [INFO] Sync done: 4 open, 21 closed
+2026-04-02 20:26:19,866 [INFO] 127.0.0.1 - - [02/Apr/2026 20:26:19] "POST /api/sync HTTP/1.0" 200 -
+2026-04-02 20:26:23,168 [INFO] 127.0.0.1 - - [02/Apr/2026 20:26:23] "GET / HTTP/1.0" 200 -
+2026-04-02 20:26:37,043 [INFO] 127.0.0.1 - - [02/Apr/2026 20:26:37] "GET /trades HTTP/1.0" 200 -
+2026-04-02 20:26:49,811 [INFO] 127.0.0.1 - - [02/Apr/2026 20:26:49] "GET /strategies HTTP/1.0" 200 -
+2026-04-02 20:26:52,169 [INFO] 127.0.0.1 - - [02/Apr/2026 20:26:52] "GET /api/strategies/detect HTTP/1.0" 200 -
+2026-04-02 20:27:00,424 [INFO] 127.0.0.1 - - [02/Apr/2026 20:27:00] "GET /underlyings HTTP/1.0" 200 -
+2026-04-02 20:27:14,985 [INFO] 127.0.0.1 - - [02/Apr/2026 20:27:14] "GET / HTTP/1.0" 200 -
+2026-04-02 20:48:29,022 [INFO] Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-04-02 20:48:29,022 [INFO] Added job "run_market_close_sync" to job store "default"
+2026-04-02 20:48:29,022 [INFO] Scheduler started
+2026-04-02 20:48:29,023 [INFO] Scheduler started — market close sync at 15:30 Mon-Fri IST
+2026-04-02 20:48:29,023 [INFO] Trader Diary starting on http://0.0.0.0:8080
+2026-04-02 20:48:29,024 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8080
+ * Running on http://192.168.1.40:8080
+2026-04-02 20:48:29,024 [INFO] [33mPress CTRL+C to quit[0m
+2026-04-02 20:48:34,246 [INFO] Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-04-02 20:48:34,247 [INFO] Added job "run_market_close_sync" to job store "default"
+2026-04-02 20:48:34,247 [INFO] Scheduler started
+2026-04-02 20:48:34,247 [INFO] Scheduler started — market close sync at 15:30 Mon-Fri IST
+2026-04-02 20:48:34,247 [INFO] Trader Diary starting on http://0.0.0.0:8080
+2026-04-02 20:48:34,247 [INFO] Scheduler has been shut down
+2026-04-02 20:48:44,019 [INFO] 127.0.0.1 - - [02/Apr/2026 20:48:44] "GET / HTTP/1.0" 200 -
+2026-04-02 20:48:50,953 [INFO] 127.0.0.1 - - [02/Apr/2026 20:48:50] "GET / HTTP/1.0" 200 -
+2026-04-02 20:49:04,522 [INFO] 127.0.0.1 - - [02/Apr/2026 20:49:04] "GET / HTTP/1.0" 200 -
+2026-04-02 20:49:05,540 [INFO] 127.0.0.1 - - [02/Apr/2026 20:49:05] "[33mGET /favicon.ico HTTP/1.0[0m" 404 -
+2026-04-02 20:49:22,646 [INFO] 127.0.0.1 - - [02/Apr/2026 20:49:22] "GET / HTTP/1.0" 200 -
+2026-04-09 22:01:26,806 [INFO] 3:30 PM sync started
+2026-04-09 22:01:26,953 [ERROR] Sync failed: Incorrect `api_key` or `access_token`.
+Traceback (most recent call last):
+  File "/home/swapnil/Desktop/traderDiary/scheduler.py", line 26, in run_market_close_sync
+    _do_sync()
+  File "/home/swapnil/Desktop/traderDiary/scheduler.py", line 47, in _do_sync
+    raw_positions = kc.fetch_positions()
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/home/swapnil/Desktop/traderDiary/kite_client.py", line 38, in fetch_positions
+    data = kite.positions()
+           ^^^^^^^^^^^^^^^^
+  File "/home/swapnil/Desktop/kiteHelpers/env/lib/python3.12/site-packages/kiteconnect/connect.py", line 445, in positions
+    return self._get("portfolio.positions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/swapnil/Desktop/kiteHelpers/env/lib/python3.12/site-packages/kiteconnect/connect.py", line 861, in _get
+    return self._request(route, "GET", url_args=url_args, params=params, is_json=is_json)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/swapnil/Desktop/kiteHelpers/env/lib/python3.12/site-packages/kiteconnect/connect.py", line 937, in _request
+    raise exp(data["message"], code=r.status_code)
+kiteconnect.exceptions.TokenException: Incorrect `api_key` or `access_token`.
+2026-04-09 22:01:37,005 [INFO] 3:30 PM sync started
+2026-04-09 22:01:37,067 [ERROR] Sync failed: Incorrect `api_key` or `access_token`.
+Traceback (most recent call last):
+  File "/home/swapnil/Desktop/traderDiary/scheduler.py", line 26, in run_market_close_sync
+    _do_sync()
+  File "/home/swapnil/Desktop/traderDiary/scheduler.py", line 47, in _do_sync
+    raw_positions = kc.fetch_positions()
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/home/swapnil/Desktop/traderDiary/kite_client.py", line 38, in fetch_positions
+    data = kite.positions()
+           ^^^^^^^^^^^^^^^^
+  File "/home/swapnil/Desktop/kiteHelpers/env/lib/python3.12/site-packages/kiteconnect/connect.py", line 445, in positions
+    return self._get("portfolio.positions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/swapnil/Desktop/kiteHelpers/env/lib/python3.12/site-packages/kiteconnect/connect.py", line 861, in _get
+    return self._request(route, "GET", url_args=url_args, params=params, is_json=is_json)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/swapnil/Desktop/kiteHelpers/env/lib/python3.12/site-packages/kiteconnect/connect.py", line 937, in _request
+    raise exp(data["message"], code=r.status_code)
+kiteconnect.exceptions.TokenException: Incorrect `api_key` or `access_token`.
+2026-04-09 22:03:27,460 [INFO] 3:30 PM sync started
+2026-04-09 22:03:27,491 [ERROR] Sync failed: Incorrect `api_key` or `access_token`.
+Traceback (most recent call last):
+  File "/home/swapnil/Desktop/traderDiary/scheduler.py", line 26, in run_market_close_sync
+    _do_sync()
+  File "/home/swapnil/Desktop/traderDiary/scheduler.py", line 47, in _do_sync
+    raw_positions = kc.fetch_positions()
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/home/swapnil/Desktop/traderDiary/kite_client.py", line 38, in fetch_positions
+    data = kite.positions()
+           ^^^^^^^^^^^^^^^^
+  File "/home/swapnil/Desktop/kiteHelpers/env/lib/python3.12/site-packages/kiteconnect/connect.py", line 445, in positions
+    return self._get("portfolio.positions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/swapnil/Desktop/kiteHelpers/env/lib/python3.12/site-packages/kiteconnect/connect.py", line 861, in _get
+    return self._request(route, "GET", url_args=url_args, params=params, is_json=is_json)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/swapnil/Desktop/kiteHelpers/env/lib/python3.12/site-packages/kiteconnect/connect.py", line 937, in _request
+    raise exp(data["message"], code=r.status_code)
+kiteconnect.exceptions.TokenException: Incorrect `api_key` or `access_token`.
+2026-04-09 22:08:46,191 [INFO] 3:30 PM sync started
+2026-04-09 22:08:47,126 [INFO] Recorded closed: SENSEX2640976400PE PnL=412
+2026-04-09 22:08:47,874 [INFO] Recorded closed: SENSEX2640976500PE PnL=-3642
+2026-04-09 22:08:48,610 [INFO] Recorded closed: SENSEX2640977300CE PnL=1810
+2026-04-09 22:08:49,477 [INFO] Recorded closed: SENSEX2640977300PE PnL=-3608
+2026-04-09 22:08:50,299 [INFO] Recorded closed: SENSEX2640978500CE PnL=5133
+2026-04-09 22:08:51,124 [INFO] Recorded closed: NIFTY2641323950CE PnL=201.5
+2026-04-09 22:08:51,942 [INFO] Recorded closed: NIFTY2641323950PE PnL=-295.75
+2026-04-09 22:08:52,786 [INFO] Sync done: 0 open, 7 closed
+2026-04-09 22:09:10,047 [INFO] 3:30 PM sync started
+2026-04-09 22:09:12,416 [INFO] Sync done: 0 open, 0 closed
+2026-04-14 22:02:38,728 [INFO] 3:30 PM sync started
+2026-04-14 22:02:38,742 [ERROR] Sync failed: API_KEY or ACCESS_TOKEN missing in kiteHelpers/.env
+Traceback (most recent call last):
+  File "/home/swapnil/Desktop/traderDiary/scheduler.py", line 26, in run_market_close_sync
+    _do_sync()
+  File "/home/swapnil/Desktop/traderDiary/scheduler.py", line 47, in _do_sync
+    raw_positions = kc.fetch_positions()
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/home/swapnil/Desktop/traderDiary/kite_client.py", line 39, in fetch_positions
+    kite = get_kite()
+           ^^^^^^^^^^
+  File "/home/swapnil/Desktop/traderDiary/kite_client.py", line 23, in get_kite
+    raise RuntimeError("API_KEY or ACCESS_TOKEN missing in kiteHelpers/.env")
+RuntimeError: API_KEY or ACCESS_TOKEN missing in kiteHelpers/.env

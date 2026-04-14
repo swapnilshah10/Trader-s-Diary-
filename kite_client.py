@@ -5,7 +5,9 @@ Kite Connect client — loads credentials from kiteHelpers/.env
 import os
 from dotenv import load_dotenv
 from kiteconnect import KiteConnect
+import redis
 
+r = redis.Redis(host='localhost', port=6379, db=0, decode_responses=True)
 ENV_PATH = os.path.join(os.path.dirname(__file__), "..", "kiteHelpers", ".env")
 load_dotenv(ENV_PATH)
 
@@ -15,8 +17,8 @@ _kite = None
 def get_kite() -> KiteConnect:
     global _kite
     if _kite is None:
-        api_key = os.getenv("API_KEY", "")
-        access_token = os.getenv("ACCESS_TOKEN", "").strip("'\"")
+        api_key = r.get("kite:api_key")
+        access_token = r.get("kite:access_token")
         if not api_key or not access_token:
             raise RuntimeError("API_KEY or ACCESS_TOKEN missing in kiteHelpers/.env")
         _kite = KiteConnect(api_key=api_key)
