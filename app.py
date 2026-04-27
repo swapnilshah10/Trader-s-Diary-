@@ -14,6 +14,8 @@ Routes:
   POST /api/rate           Telegram rate command (/rate <id> <1-5>)
 """
 
+import atexit
+import fcntl
 import logging
 import os
 from datetime import date
@@ -36,6 +38,27 @@ logging.basicConfig(
     ],
 )
 logger = logging.getLogger(__name__)
+
+
+def _start_scheduler_once():
+    """Run on module import. With gunicorn -w N, only first worker grab lock."""
+    lock_path = os.path.join(os.path.dirname(__file__), ".scheduler.lock")
+    fp = open(lock_path, "w")
+    try:
+        fcntl.flock(fp.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        logger.info("Scheduler already running in another worker; skipping.")
+        fp.close()
+        return None
+    app._scheduler_lock_fp = fp  # keep alive so lock held
+    db.init_db()
+    sched = scheduler.start_scheduler()
+    logger.info("Scheduler started (pid=%s)", os.getpid())
+    atexit.register(lambda: sched.shutdown(wait=False))
+    return sched
+
+
+_scheduler = _start_scheduler_once()
 
 
 # ── Dashboard ─────────────────────────────────────────────────────────────────
@@ -338,10 +361,5 @@ def api_open_positions_pnl():
 # ── Startup ───────────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
-    db.init_db()
-    _scheduler = scheduler.start_scheduler()
     logger.info("Trader Diary starting on http://0.0.0.0:8080")
-    try:
-        app.run(host="0.0.0.0", port=8080, debug=False)
-    finally:
-        _scheduler.shutdown()
+    app.run(host="0.0.0.0", port=8080, debug=False)
